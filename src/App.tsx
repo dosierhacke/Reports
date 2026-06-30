@@ -93,6 +93,7 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState<string>('');
   const [formLoading, setFormLoading] = useState(false);
   const [formSuccess, setFormSuccess] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [submittedCaseNumber, setSubmittedCaseNumber] = useState('');
   const [liveIndicator, setLiveIndicator] = useState(false);
   const [formData, setFormData] = useState({
@@ -171,7 +172,22 @@ function App() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!supabase) return;
+    setFormError(null);
+
+    if (!supabase) {
+      setFormError('Database connection not available. Please try again later.');
+      return;
+    }
+
+    if (!selectedCategory) {
+      setFormError('Please select a scam category.');
+      return;
+    }
+
+    if (!formData.title.trim() || !formData.description.trim()) {
+      setFormError('Please fill in the title and description.');
+      return;
+    }
 
     setFormLoading(true);
     try {
@@ -190,7 +206,13 @@ function App() {
         .select()
         .maybeSingle();
 
-      if (!error && data) {
+      if (error) {
+        console.error('Supabase insert error:', error);
+        setFormError('Failed to submit report. Please try again.');
+        return;
+      }
+
+      if (data) {
         // Immediately add the new report to the list for instant feedback
         setReports((prev) => {
           if (prev.some(r => r.id === data.id)) return prev;
@@ -217,6 +239,9 @@ function App() {
           setSubmittedCaseNumber('');
         }, 4000);
       }
+    } catch (err) {
+      console.error('Submit error:', err);
+      setFormError('An unexpected error occurred. Please try again.');
     } finally {
       setFormLoading(false);
     }
@@ -648,18 +673,27 @@ function App() {
 
             {formSuccess ? (
               <div className="p-12 text-center">
-                <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-4 animate-scale-in">
-                  <CheckCircle className="w-8 h-8 text-emerald-600" />
+                <div className="w-20 h-20 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-6 animate-scale-in">
+                  <CheckCircle className="w-10 h-10 text-emerald-600" />
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2">Report Submitted!</h3>
-                <p className="text-slate-600 mb-4">Thank you for helping protect others. Your case is now live.</p>
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 rounded-lg border border-blue-100">
-                  <span className="text-sm text-slate-500">Case Number:</span>
-                  <span className="font-mono font-semibold text-blue-600">{submittedCaseNumber}</span>
+                <h3 className="text-2xl font-bold text-slate-900 mb-2">Report Submitted Successfully!</h3>
+                <p className="text-slate-600 mb-6">Thank you for helping protect others. Your case is now visible in the live stream.</p>
+                <div className="inline-flex flex-col items-center gap-2 px-6 py-4 bg-gradient-to-br from-blue-50 to-slate-50 rounded-xl border border-blue-100 mb-4">
+                  <span className="text-xs text-slate-500 uppercase tracking-wide">Your Case Number</span>
+                  <span className="font-mono text-2xl font-bold text-blue-600">{submittedCaseNumber}</span>
                 </div>
+                <p className="text-sm text-slate-500">Save this number to track your case status.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="p-6 space-y-6">
+                {formError && (
+                  <div className="p-4 bg-red-50 border border-red-200 rounded-lg flex items-start gap-3">
+                    <AlertTriangle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-sm font-medium text-red-800">{formError}</p>
+                    </div>
+                  </div>
+                )}
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">
                     Scam Category *
@@ -786,14 +820,17 @@ function App() {
                 <div className="pt-4 flex gap-3">
                   <button
                     type="button"
-                    onClick={() => setShowForm(false)}
+                    onClick={() => {
+                      setShowForm(false);
+                      setFormError(null);
+                    }}
                     className="flex-1 btn-secondary"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    disabled={formLoading || !selectedCategory}
+                    disabled={formLoading}
                     className="flex-1 btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {formLoading ? (
