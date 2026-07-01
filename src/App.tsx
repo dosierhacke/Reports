@@ -3,6 +3,15 @@ import { createClient } from '@supabase/supabase-js';
 import {
   Shield,
   AlertTriangle,
+  Heart,
+  TrendingUp,
+  Mail,
+  Monitor,
+  ShoppingCart,
+  UserX,
+  Gift,
+  Home,
+  Briefcase,
   ChevronRight,
   Clock,
   CheckCircle,
@@ -19,7 +28,11 @@ import {
   Loader2,
   RefreshCw,
   User,
-  Mail,
+  Bitcoin,
+  AlertCircle,
+  Eye,
+  Check,
+  ArrowUp,
 } from 'lucide-react';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
@@ -37,6 +50,9 @@ interface ScamReport {
   'Describe what happened': string;
   'Location': string;
   'Created at': string;
+  status: string;
+  case_number: string;
+  scam_type: string;
 }
 
 const stats = [
@@ -47,17 +63,25 @@ const stats = [
 ];
 
 const scamTypes = [
-  { name: 'Romance Scam', icon: 'heart', color: 'rose' },
-  { name: 'Phishing', icon: 'mail', color: 'red' },
-  { name: 'Investment Scam', icon: 'trending-up', color: 'purple' },
-  { name: 'Tech Support', icon: 'monitor', color: 'blue' },
-  { name: 'Online Shopping', icon: 'shopping-cart', color: 'cyan' },
-  { name: 'Crypto Scam', icon: 'bitcoin', color: 'orange' },
-  { name: 'Employment', icon: 'briefcase', color: 'emerald' },
-  { name: 'Identity Theft', icon: 'user-x', color: 'slate' },
-  { name: 'Lottery Scam', icon: 'gift', color: 'pink' },
-  { name: 'Rental Scam', icon: 'home', color: 'amber' },
+  { id: 'investment', name: 'Investment Scam', prefix: 'IS', icon: TrendingUp, color: 'purple', description: 'Fake investment opportunities with promised returns' },
+  { id: 'phishing', name: 'Phishing', prefix: 'PH', icon: Mail, color: 'red', description: 'Fraudulent attempts to obtain sensitive information' },
+  { id: 'romance', name: 'Romance Scam', prefix: 'RS', icon: Heart, color: 'rose', description: 'Fraudulent romantic relationships for financial gain' },
+  { id: 'shopping', name: 'Online Shopping', prefix: 'OS', icon: ShoppingCart, color: 'cyan', description: 'Fake online stores or products' },
+  { id: 'tech-support', name: 'Tech Support', prefix: 'TS', icon: Monitor, color: 'blue', description: 'Fake technical support to gain access or money' },
+  { id: 'crypto', name: 'Crypto Scam', prefix: 'CS', icon: Bitcoin, color: 'orange', description: 'Fraudulent cryptocurrency schemes' },
+  { id: 'identity', name: 'Identity Theft', prefix: 'IT', icon: UserX, color: 'slate', description: 'Unauthorized use of personal information' },
+  { id: 'lottery', name: 'Lottery Scam', prefix: 'LS', icon: Gift, color: 'pink', description: 'False claims of lottery wins' },
+  { id: 'rental', name: 'Rental Scam', prefix: 'RN', icon: Home, color: 'amber', description: 'Fake property listings' },
+  { id: 'employment', name: 'Employment', prefix: 'EM', icon: Briefcase, color: 'emerald', description: 'Fake job offers' },
 ];
+
+const statusConfig: Record<string, { label: string; color: string; icon: React.ComponentType<{ className?: string }> }> = {
+  'pending': { label: 'Pending', color: 'bg-amber-100 text-amber-700 border-amber-200', icon: Clock },
+  'under review': { label: 'Under Review', color: 'bg-blue-100 text-blue-700 border-blue-200', icon: Eye },
+  'verified': { label: 'Verified', color: 'bg-indigo-100 text-indigo-700 border-indigo-200', icon: Check },
+  'escalated': { label: 'Escalated', color: 'bg-red-100 text-red-700 border-red-200', icon: ArrowUp },
+  'resolved': { label: 'Resolved', color: 'bg-emerald-100 text-emerald-700 border-emerald-200', icon: CheckCircle },
+};
 
 function App() {
   const [reports, setReports] = useState<ScamReport[]>([]);
@@ -66,8 +90,10 @@ function App() {
   const [formLoading, setFormLoading] = useState(false);
   const [formSuccess, setFormSuccess] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
-  const [submittedCaseId, setSubmittedCaseId] = useState('');
+  const [submittedCaseNumber, setSubmittedCaseNumber] = useState('');
   const [liveIndicator, setLiveIndicator] = useState(false);
+  const [currentHighlight, setCurrentHighlight] = useState<number | null>(null);
+  const [selectedScamType, setSelectedScamType] = useState('');
   const [formData, setFormData] = useState({
     fullName: '',
     emailTel: '',
@@ -81,7 +107,7 @@ function App() {
     const { data } = await supabase
       .from('reports')
       .select('*')
-      .order('Created at', { ascending: false })
+      .order('id', { ascending: false })
       .limit(20);
     if (data) setReports(data as ScamReport[]);
   }, []);
@@ -113,12 +139,31 @@ function App() {
     }
   }, [fetchReports]);
 
+  // Simulate live rotation effect - cycle through highlighting different cases
+  useEffect(() => {
+    if (reports.length === 0) return;
+
+    const interval = setInterval(() => {
+      setCurrentHighlight((prev) => {
+        if (prev === null) return 0;
+        return (prev + 1) % reports.length;
+      });
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [reports.length]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
 
     if (!supabase) {
       setFormError('Database connection not available. Please try again later.');
+      return;
+    }
+
+    if (!selectedScamType) {
+      setFormError('Please select a scam category.');
       return;
     }
 
@@ -129,6 +174,21 @@ function App() {
 
     setFormLoading(true);
     try {
+      const scamType = scamTypes.find(t => t.id === selectedScamType);
+      const prefix = scamType?.prefix || 'SC';
+
+      // Get the next case number
+      const lastNum = reports.reduce((max, r) => {
+        const match = r.case_number?.match(/-(\d+)$/);
+        if (match) {
+          const num = parseInt(match[1], 10);
+          return Math.max(max, num);
+        }
+        return max;
+      }, 39999);
+
+      const newCaseNumber = `${prefix}-${Math.max(lastNum + 1, 40000)}`;
+
       const { data, error } = await supabase
         .from('reports')
         .insert({
@@ -137,6 +197,9 @@ function App() {
           'Estimated loss (USD)': formData.estimatedLoss,
           'Describe what happened': formData.description,
           'Location': formData.location,
+          status: 'pending',
+          case_number: newCaseNumber,
+          scam_type: selectedScamType,
         })
         .select()
         .maybeSingle();
@@ -155,7 +218,7 @@ function App() {
         setLiveIndicator(true);
         setTimeout(() => setLiveIndicator(false), 2000);
 
-        setSubmittedCaseId(String(data.id));
+        setSubmittedCaseNumber(newCaseNumber);
         setFormSuccess(true);
         setFormData({
           fullName: '',
@@ -164,10 +227,11 @@ function App() {
           description: '',
           location: '',
         });
+        setSelectedScamType('');
         setTimeout(() => {
           setShowForm(false);
           setFormSuccess(false);
-          setSubmittedCaseId('');
+          setSubmittedCaseNumber('');
         }, 4000);
       }
     } catch (err) {
@@ -179,14 +243,19 @@ function App() {
   };
 
   const formatDate = (dateStr: string) => {
-    if (!dateStr) return 'N/A';
-    return new Date(dateStr).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
+    if (!dateStr) return 'Just now';
+    const date = new Date(dateStr);
+    const now = new Date();
+    const diffMs = now.getTime() - date.getTime();
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMs / 3600000);
+    const diffDays = Math.floor(diffMs / 86400000);
+
+    if (diffMins < 1) return 'Just now';
+    if (diffMins < 60) return `${diffMins}m ago`;
+    if (diffHours < 24) return `${diffHours}h ago`;
+    if (diffDays < 7) return `${diffDays}d ago`;
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   };
 
   const formatLoss = (lossStr: string) => {
@@ -194,6 +263,15 @@ function App() {
     const loss = parseFloat(String(lossStr).replace(/[^0-9.]/g, ''));
     if (isNaN(loss) || loss === 0) return null;
     return `$${loss.toLocaleString()}`;
+  };
+
+  const getScamType = (scamType: string) => {
+    return scamTypes.find(t => t.id === scamType) || scamTypes[0];
+  };
+
+  const getStatusBadge = (status: string) => {
+    const config = statusConfig[status] || statusConfig['pending'];
+    return config;
   };
 
   return (
@@ -327,18 +405,22 @@ function App() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            {scamTypes.map((type, index) => (
-              <button
-                key={index}
-                onClick={() => setShowForm(true)}
-                className="card p-6 text-left group hover:border-blue-200 hover:shadow-blue-100/50 cursor-pointer transition-all duration-300"
-              >
-                <div className={`w-12 h-12 rounded-lg flex items-center justify-center mb-4 transition-transform group-hover:scale-110 bg-${type.color}-100`}>
-                  <AlertTriangle className={`w-6 h-6 text-${type.color}-600`} />
-                </div>
-                <h3 className="font-semibold text-slate-900 mb-1 group-hover:text-blue-600 transition-colors">{type.name}</h3>
-              </button>
-            ))}
+            {scamTypes.map((type) => {
+              const IconComponent = type.icon;
+              return (
+                <button
+                  key={type.id}
+                  onClick={() => { setSelectedScamType(type.id); setShowForm(true); }}
+                  className="card p-6 text-left group hover:border-blue-200 hover:shadow-blue-100/50 cursor-pointer transition-all duration-300"
+                >
+                  <div className={`w-12 h-12 rounded-lg flex items-center justify-center mb-4 transition-transform group-hover:scale-110 bg-${type.color}-100`}>
+                    <IconComponent className={`w-6 h-6 text-${type.color}-600`} />
+                  </div>
+                  <h3 className="font-semibold text-slate-900 mb-1 group-hover:text-blue-600 transition-colors">{type.name}</h3>
+                  <p className="text-xs text-slate-500">{type.description}</p>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -366,57 +448,68 @@ function App() {
           </div>
 
           <div className="grid gap-4">
-            {reports.map((report) => (
-              <div key={report.id} className="card p-6 hover:border-blue-100 cursor-pointer group transition-all duration-300">
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <div className="flex-shrink-0">
-                    <div className="w-14 h-14 rounded-xl flex items-center justify-center bg-blue-100">
-                      <AlertTriangle className="w-7 h-7 text-blue-600" />
+            {reports.map((report, index) => {
+              const scamType = getScamType(report.scam_type);
+              const IconComponent = scamType.icon;
+              const status = getStatusBadge(report.status);
+              const StatusIcon = status.icon;
+              const isHighlighted = currentHighlight === index;
+
+              return (
+                <div
+                  key={report.id}
+                  className={`card p-6 hover:border-blue-100 cursor-pointer group transition-all duration-500 ${isHighlighted ? 'ring-2 ring-blue-300 border-blue-300 bg-blue-50/50' : ''}`}
+                >
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <div className="flex-shrink-0">
+                      <div className={`w-14 h-14 rounded-xl flex items-center justify-center bg-${scamType.color}-100`}>
+                        <IconComponent className={`w-7 h-7 text-${scamType.color}-600`} />
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 mb-2">
-                      <span className="text-xs font-mono text-slate-400">Case #{report.id}</span>
-                      <span className="text-xs px-2 py-0.5 rounded-full border font-medium bg-amber-100 text-amber-700 border-amber-200">Pending</span>
-                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 mb-2">
+                        <span className="font-mono text-sm font-bold text-blue-600">{report.case_number || `#${report.id}`}</span>
+                        <span className={`text-xs px-2 py-0.5 rounded-full border font-medium inline-flex items-center gap-1 ${status.color}`}>
+                          <StatusIcon className="w-3 h-3" />
+                          {status.label}
+                        </span>
+                      </div>
 
-                    <h3 className="font-semibold text-slate-900 mb-1 group-hover:text-blue-600 transition-colors">
-                      {report['Full Name'] || 'Anonymous'}
-                    </h3>
+                      <h3 className="font-semibold text-slate-900 mb-1 group-hover:text-blue-600 transition-colors">
+                        {report['Full Name'] || 'Anonymous'}
+                      </h3>
 
-                    <p className="text-sm text-slate-600 line-clamp-2 mb-3">
-                      {report['Describe what happened'] || 'No description provided'}
-                    </p>
+                      <p className="text-sm text-slate-600 line-clamp-2 mb-3">
+                        {report['Describe what happened'] || 'No description provided'}
+                      </p>
 
-                    <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
-                      {report['Location'] && (
+                      <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
+                        {report['Location'] && (
+                          <span className="flex items-center gap-1">
+                            <MapPin className="w-3 h-3" />
+                            {report['Location']}
+                          </span>
+                        )}
+                        {formatLoss(report['Estimated loss (USD)']) && (
+                          <span className="flex items-center gap-1 text-rose-600 font-medium">
+                            <DollarSign className="w-3 h-3" />
+                            {formatLoss(report['Estimated loss (USD)'])} lost
+                          </span>
+                        )}
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                          {scamType.name}
+                        </span>
                         <span className="flex items-center gap-1">
-                          <MapPin className="w-3 h-3" />
-                          {report['Location']}
+                          <Clock className="w-3 h-3" />
+                          {formatDate(report['Created at'])}
                         </span>
-                      )}
-                      {formatLoss(report['Estimated loss (USD)']) && (
-                        <span className="flex items-center gap-1 text-rose-600 font-medium">
-                          <DollarSign className="w-3 h-3" />
-                          {formatLoss(report['Estimated loss (USD)'])} lost
-                        </span>
-                      )}
-                      {report['Email & Tel.'] && (
-                        <span className="flex items-center gap-1">
-                          <Mail className="w-3 h-3" />
-                          Contact on file
-                        </span>
-                      )}
-                      <span className="flex items-center gap-1">
-                        <Calendar className="w-3 h-3" />
-                        {formatDate(report['Created at'])}
-                      </span>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {reports.length === 0 && (
@@ -505,7 +598,7 @@ function App() {
       {showForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
           <div className="relative bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
-            <button onClick={() => { setShowForm(false); setFormError(null); }} className="absolute top-4 right-4 p-2 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600">
+            <button onClick={() => { setShowForm(false); setFormError(null); setSelectedScamType(''); }} className="absolute top-4 right-4 p-2 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600">
               <X className="w-5 h-5" />
             </button>
 
@@ -522,19 +615,39 @@ function App() {
                 <h3 className="text-2xl font-bold text-slate-900 mb-2">Report Submitted Successfully!</h3>
                 <p className="text-slate-600 mb-6">Thank you for helping protect others. Your case is now visible in the live stream.</p>
                 <div className="inline-flex flex-col items-center gap-2 px-6 py-4 bg-gradient-to-br from-blue-50 to-slate-50 rounded-xl border border-blue-100 mb-4">
-                  <span className="text-xs text-slate-500 uppercase tracking-wide">Your Case ID</span>
-                  <span className="font-mono text-2xl font-bold text-blue-600">#{submittedCaseId}</span>
+                  <span className="text-xs text-slate-500 uppercase tracking-wide">Your Case Number</span>
+                  <span className="font-mono text-2xl font-bold text-blue-600">{submittedCaseNumber}</span>
                 </div>
-                <p className="text-sm text-slate-500">Save this ID to track your case status.</p>
+                <p className="text-sm text-slate-500">Save this number to track your case status.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="p-6 space-y-6">
                 {formError && (
                   <div className="p-4 bg-red-50 border border-red-200 rounded-lg flex items-start gap-3">
-                    <AlertTriangle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+                    <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
                     <p className="text-sm font-medium text-red-800">{formError}</p>
                   </div>
                 )}
+
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-2">Scam Category *</label>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    {scamTypes.map((type) => {
+                      const IconComponent = type.icon;
+                      return (
+                        <button
+                          key={type.id}
+                          type="button"
+                          onClick={() => setSelectedScamType(type.id)}
+                          className={`p-3 rounded-lg border-2 text-left transition-all ${selectedScamType === type.id ? 'border-blue-500 bg-blue-50' : 'border-slate-200 hover:border-slate-300'}`}
+                        >
+                          <IconComponent className={`w-5 h-5 mb-1 text-${type.color}-600`} />
+                          <div className="text-xs font-medium text-slate-700">{type.name}</div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
 
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">Your Full Name *</label>
