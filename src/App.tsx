@@ -515,11 +515,11 @@ const scamTypes = [
 ];
 
 const statusConfig: Record<string, { label: string; color: string; icon: React.ComponentType<{ className?: string }> }> = {
-  'pending': { label: 'Pending', color: 'bg-amber-100 text-amber-700 border-amber-200', icon: Clock },
-  'under review': { label: 'Under Review', color: 'bg-blue-100 text-blue-700 border-blue-200', icon: Eye },
-  'verified': { label: 'Verified', color: 'bg-indigo-100 text-indigo-700 border-indigo-200', icon: Check },
-  'escalated': { label: 'Escalated', color: 'bg-red-100 text-red-700 border-red-200', icon: ArrowUp },
-  'resolved': { label: 'Resolved', color: 'bg-emerald-100 text-emerald-700 border-emerald-200', icon: CheckCircle },
+  'pending': { label: 'Pending', color: 'bg-amber-500/20 text-amber-400 border-amber-500/30', icon: Clock },
+  'under review': { label: 'Under Review', color: 'bg-blue-500/20 text-blue-400 border-blue-500/30', icon: Eye },
+  'verified': { label: 'Verified', color: 'bg-indigo-500/20 text-indigo-400 border-indigo-500/30', icon: Check },
+  'escalated': { label: 'Escalated', color: 'bg-rose-500/20 text-rose-400 border-rose-500/30', icon: ArrowUp },
+  'resolved': { label: 'Resolved', color: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30', icon: CheckCircle },
 };
 
 // About page content
@@ -742,28 +742,28 @@ function App() {
   const selectedCategoryData = scamTypes.find((s) => s.id === showCategory);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-950">
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-gradient-to-br from-blue-600 to-blue-700 shadow-lg shadow-blue-500/25">
+              <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 shadow-lg shadow-blue-500/30">
                 <Shield className="w-6 h-6 text-white" />
               </div>
-              <span className="text-xl font-bold text-slate-900">
-                Sentry<span className="text-blue-600">Shield</span>
+              <span className="text-xl font-bold text-white">
+                Sentry<span className="text-blue-400">Shield</span>
               </span>
             </div>
 
             <div className="hidden md:flex items-center gap-8">
-              <a href="#types" className="text-slate-600 hover:text-blue-600 transition-colors font-medium">
+              <a href="#types" className="text-slate-400 hover:text-blue-400 transition-colors font-medium">
                 {t.scamTypes}
               </a>
-              <a href="#live-cases" className="text-slate-600 hover:text-blue-600 transition-colors font-medium">
+              <a href="#live-cases" className="text-slate-400 hover:text-blue-400 transition-colors font-medium">
                 {t.cases}
               </a>
-              <button onClick={() => setShowAbout(true)} className="text-slate-600 hover:text-blue-600 transition-colors font-medium">
+              <button onClick={() => setShowAbout(true)} className="text-slate-400 hover:text-blue-400 transition-colors font-medium">
                 {t.about}
               </button>
               <button onClick={() => setShowForm(true)} className="btn-primary">
@@ -775,19 +775,19 @@ function App() {
               <div className="relative">
                 <button
                   onClick={() => setLangDropdownOpen(!langDropdownOpen)}
-                  className="flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors"
+                  className="flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-slate-400 hover:text-blue-400 hover:bg-slate-800/50 rounded-lg transition-colors"
                 >
                   <Globe className="w-4 h-4" />
                   {language.toUpperCase()}
                   <ChevronDown className="w-3 h-3" />
                 </button>
                 {langDropdownOpen && (
-                  <div className="absolute right-0 mt-1 w-32 bg-white border border-slate-200 rounded-lg shadow-lg overflow-hidden z-50">
+                  <div className="absolute right-0 mt-1 w-32 bg-slate-900 border border-slate-700 rounded-lg shadow-xl overflow-hidden z-50">
                     {['en', 'es', 'de', 'fr'].map((lang) => (
                       <button
                         key={lang}
                         onClick={() => { setLanguage(lang); setLangDropdownOpen(false); }}
-                        className={`w-full px-4 py-2 text-left text-sm hover:bg-slate-50 ${language === lang ? 'bg-blue-50 text-blue-600' : 'text-slate-700'}`}
+                        className={`w-full px-4 py-2 text-left text-sm hover:bg-slate-800 ${language === lang ? 'bg-blue-500/20 text-blue-400' : 'text-slate-300'}`}
                       >
                         {lang === 'en' ? 'English' : lang === 'es' ? 'Español' : lang === 'de' ? 'Deutsch' : 'Français'}
                       </button>
@@ -798,7 +798,7 @@ function App() {
             </div>
 
             <button
-              className="md:hidden p-2 rounded-lg hover:bg-slate-100"
+              className="md:hidden p-2 rounded-lg hover:bg-slate-800 text-slate-400"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -807,14 +807,14 @@ function App() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden bg-white border-t border-slate-100 py-4 px-4 space-y-3">
-            <a href="#types" className="block py-2 px-4 rounded-lg hover:bg-slate-50 text-slate-700 font-medium" onClick={() => setMobileMenuOpen(false)}>
+          <div className="md:hidden bg-slate-900 border-t border-slate-800 py-4 px-4 space-y-3">
+            <a href="#types" className="block py-2 px-4 rounded-lg hover:bg-slate-800 text-slate-300 font-medium" onClick={() => setMobileMenuOpen(false)}>
               {t.scamTypes}
             </a>
-            <a href="#live-cases" className="block py-2 px-4 rounded-lg hover:bg-slate-50 text-slate-700 font-medium" onClick={() => setMobileMenuOpen(false)}>
+            <a href="#live-cases" className="block py-2 px-4 rounded-lg hover:bg-slate-800 text-slate-300 font-medium" onClick={() => setMobileMenuOpen(false)}>
               {t.cases}
             </a>
-            <button onClick={() => { setShowAbout(true); setMobileMenuOpen(false); }} className="block w-full text-left py-2 px-4 rounded-lg hover:bg-slate-50 text-slate-700 font-medium">
+            <button onClick={() => { setShowAbout(true); setMobileMenuOpen(false); }} className="block w-full text-left py-2 px-4 rounded-lg hover:bg-slate-800 text-slate-300 font-medium">
               {t.about}
             </button>
             <div className="flex gap-2 px-4">
@@ -822,7 +822,7 @@ function App() {
                 <button
                   key={lang}
                   onClick={() => setLanguage(lang)}
-                  className={`px-3 py-1 text-sm rounded-lg ${language === lang ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'}`}
+                  className={`px-3 py-1 text-sm rounded-lg ${language === lang ? 'bg-blue-500 text-white' : 'bg-slate-800 text-slate-400'}`}
                 >
                   {lang.toUpperCase()}
                 </button>
@@ -837,39 +837,44 @@ function App() {
 
       {/* Hero Section */}
       <section className="relative pt-24 pb-16 lg:pt-32 lg:pb-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
-          <div className="absolute inset-0 opacity-20">
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950">
+          <div className="absolute inset-0 opacity-30">
             <img
               src="https://images.pexels.com/photos/60504/security-protection-anti-virus-software-60504.jpeg?auto=compress&cs=tinysrgb&w=1920"
               alt=""
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-900/80 via-slate-900/90 to-slate-900" />
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-blue-950/50 to-slate-950" />
         </div>
 
-        <div className="absolute inset-0 opacity-10">
+        {/* Animated grid background */}
+        <div className="absolute inset-0 opacity-20">
           <div className="absolute inset-0" style={{
-            backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)',
+            backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(59, 130, 246, 0.4) 1px, transparent 0)',
             backgroundSize: '40px 40px'
           }} />
         </div>
 
+        {/* Glow effects */}
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl" />
+
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-blue-200 text-sm font-medium mb-6 animate-fade-in">
-              <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-lg shadow-emerald-500/50" />
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 backdrop-blur-sm border border-blue-500/20 text-blue-300 text-sm font-medium mb-6 animate-fade-in">
+              <div className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-lg shadow-cyan-400/50" />
               {t.tagline}
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 animate-slide-up text-balance">
               {t.heroTitle}{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
+              <span className="gradient-text-bright glow-text">
                 {t.heroHighlight}
               </span>
             </h1>
 
-            <p className="text-lg sm:text-xl text-slate-300 mb-8 max-w-2xl mx-auto animate-slide-up stagger-1">
+            <p className="text-lg sm:text-xl text-slate-400 mb-8 max-w-2xl mx-auto animate-slide-up stagger-1">
               {t.heroDesc}
             </p>
 
@@ -878,7 +883,7 @@ function App() {
                 {t.btnReport}
                 <ChevronRight className="w-5 h-5 ml-2" />
               </button>
-              <a href="#live-cases" className="btn-secondary bg-white/10 border-white/30 text-white hover:bg-white/20 hover:border-white/40">
+              <a href="#live-cases" className="btn-secondary bg-blue-500/10 border-blue-500/30 text-blue-400 hover:bg-blue-500/20 hover:border-blue-500/50">
                 {t.btnViewCases}
                 <ExternalLink className="w-4 h-4 ml-2" />
               </a>
@@ -890,25 +895,25 @@ function App() {
             {stats.map((stat, index) => {
               const IconComponent = stat.icon;
               return (
-                <div key={index} className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 text-center hover:bg-white/10 transition-all duration-300">
+                <div key={index} className="relative card-dark p-6 text-center hover:border-blue-500/30 transition-all duration-300">
                   <IconComponent className="w-8 h-8 text-blue-400 mx-auto mb-3" />
                   <div className="text-2xl sm:text-3xl font-bold text-white mb-1">{stat.value}</div>
-                  <div className="text-sm text-slate-400">{t[stat.labelKey as keyof typeof t]}</div>
+                  <div className="text-sm text-slate-500">{t[stat.labelKey as keyof typeof t]}</div>
                 </div>
               );
             })}
           </div>
 
           {/* Trending Threats */}
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 animate-slide-up stagger-4">
+          <div className="card-dark p-6 animate-slide-up stagger-4">
             <div className="flex items-center gap-2 mb-4">
               <TrendingUp className="w-5 h-5 text-rose-400" />
               <span className="text-white font-semibold">{t.trendingThreats}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {trendingThreats.map((threat, index) => (
-                <div key={index} className="flex items-center justify-between bg-white/5 rounded-lg px-4 py-3">
-                  <span className="text-slate-200 text-sm">{threat.name}</span>
+                <div key={index} className="flex items-center justify-between bg-slate-800/50 rounded-lg px-4 py-3 border border-slate-700/50">
+                  <span className="text-slate-300 text-sm">{threat.name}</span>
                   <span className="text-rose-400 font-semibold text-sm">{threat.change}</span>
                 </div>
               ))}
@@ -918,12 +923,12 @@ function App() {
       </section>
 
       {/* Featured In Section */}
-      <section className="py-12 bg-white border-b border-slate-100">
+      <section className="py-12 bg-slate-900/50 border-b border-slate-800/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-slate-500 text-sm mb-6 uppercase tracking-wide">{t.featuredIn}</p>
-          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-60">
+          <p className="text-center text-slate-600 text-sm mb-6 uppercase tracking-wide">{t.featuredIn}</p>
+          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-50">
             {featuredCompanies.map((company, index) => (
-              <div key={index} className="text-slate-800 font-semibold text-lg tracking-tight">
+              <div key={index} className="text-slate-300 font-semibold text-lg tracking-tight">
                 {company.logo}
               </div>
             ))}
@@ -932,11 +937,11 @@ function App() {
       </section>
 
       {/* Scam Types Section */}
-      <section id="types" className="py-16 lg:py-24 bg-white">
+      <section id="types" className="py-16 lg:py-24 bg-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">{t.scamTypes}</h2>
-            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">{t.scamTypes}</h2>
+            <p className="text-lg text-slate-400 max-w-2xl mx-auto">
               {t.scamTypesDesc}
             </p>
           </div>
@@ -948,12 +953,12 @@ function App() {
                 <button
                   key={type.id}
                   onClick={() => setShowCategory(type.id)}
-                  className="card p-6 text-left group hover:border-blue-200 hover:shadow-blue-100/50 cursor-pointer transition-all duration-300"
+                  className="card p-6 text-left group cursor-pointer transition-all duration-300"
                 >
-                  <div className={`w-12 h-12 rounded-lg flex items-center justify-center mb-4 transition-transform group-hover:scale-110 bg-${type.color}-100`}>
-                    <IconComponent className={`w-6 h-6 text-${type.color}-600`} />
+                  <div className={`w-12 h-12 rounded-lg flex items-center justify-center mb-4 transition-transform group-hover:scale-110 bg-${type.color}-500/20`}>
+                    <IconComponent className={`w-6 h-6 text-${type.color}-400`} />
                   </div>
-                  <h3 className="font-semibold text-slate-900 mb-1 group-hover:text-blue-600 transition-colors">{type.name}</h3>
+                  <h3 className="font-semibold text-white mb-1 group-hover:text-blue-400 transition-colors">{type.name}</h3>
                   <p className="text-xs text-slate-500 line-clamp-2">{type.description}</p>
                 </button>
               );
@@ -963,21 +968,21 @@ function App() {
       </section>
 
       {/* Live Cases Dashboard */}
-      <section id="live-cases" className="py-16 lg:py-24 bg-slate-50">
+      <section id="live-cases" className="py-16 lg:py-24 bg-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
             <div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-2">{t.liveCases}</h2>
-              <p className="text-lg text-slate-600">{t.liveCasesDesc}</p>
+              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-2">{t.liveCases}</h2>
+              <p className="text-lg text-slate-400">{t.liveCasesDesc}</p>
             </div>
             <div className="flex items-center gap-3">
-              <button onClick={fetchReports} className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-white rounded-lg transition-colors">
+              <button onClick={fetchReports} className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-400 hover:text-blue-400 hover:bg-slate-800 rounded-lg transition-colors">
                 <RefreshCw className="w-4 h-4" />
                 {t.refresh}
               </button>
-              <div className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-500 ${liveIndicator ? 'bg-blue-100 ring-2 ring-blue-300 scale-105' : 'bg-emerald-100'}`}>
-                <div className={`w-2 h-2 rounded-full transition-all duration-300 ${liveIndicator ? 'bg-blue-500 scale-125' : 'bg-emerald-500 animate-pulse'}`} />
-                <span className={`text-sm font-medium transition-colors ${liveIndicator ? 'text-blue-700' : 'text-emerald-700'}`}>
+              <div className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-500 ${liveIndicator ? 'bg-blue-500/20 ring-2 ring-blue-500/50 scale-105' : 'bg-slate-800'}`}>
+                <div className={`w-2 h-2 rounded-full transition-all duration-300 ${liveIndicator ? 'bg-blue-400 scale-125' : 'bg-cyan-400 animate-pulse'}`} />
+                <span className={`text-sm font-medium transition-colors ${liveIndicator ? 'text-blue-400' : 'text-cyan-400'}`}>
                   {liveIndicator ? t.newReport : t.liveUpdates}
                 </span>
               </div>
@@ -995,29 +1000,29 @@ function App() {
               return (
                 <div
                   key={report.id}
-                  className={`card p-6 hover:border-blue-100 cursor-pointer group transition-all duration-500 ${isHighlighted ? 'ring-2 ring-blue-300 border-blue-300 bg-blue-50/50' : ''}`}
+                  className={`card p-6 cursor-pointer group transition-all duration-500 ${isHighlighted ? 'ring-2 ring-blue-500/50 border-blue-500/30' : ''}`}
                 >
                   <div className="flex flex-col sm:flex-row gap-4">
                     <div className="flex-shrink-0">
-                      <div className={`w-14 h-14 rounded-xl flex items-center justify-center bg-${scamType.color}-100`}>
-                        <IconComponent className={`w-7 h-7 text-${scamType.color}-600`} />
+                      <div className={`w-14 h-14 rounded-xl flex items-center justify-center bg-${scamType.color}-500/20`}>
+                        <IconComponent className={`w-7 h-7 text-${scamType.color}-400`} />
                       </div>
                     </div>
 
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2 mb-2">
-                        <span className="font-mono text-sm font-bold text-blue-600">{report.case_number || `#${report.id}`}</span>
+                        <span className="font-mono text-sm font-bold text-blue-400">{report.case_number || `#${report.id}`}</span>
                         <span className={`text-xs px-2 py-0.5 rounded-full border font-medium inline-flex items-center gap-1 ${status.color}`}>
                           <StatusIcon className="w-3 h-3" />
                           {status.label}
                         </span>
                       </div>
 
-                      <h3 className="font-semibold text-slate-900 mb-1 group-hover:text-blue-600 transition-colors">
+                      <h3 className="font-semibold text-white mb-1 group-hover:text-blue-400 transition-colors">
                         {report['Full Name'] || 'Anonymous'}
                       </h3>
 
-                      <p className="text-sm text-slate-600 line-clamp-2 mb-3">
+                      <p className="text-sm text-slate-400 line-clamp-2 mb-3">
                         {report['Describe what happened'] || 'No description provided'}
                       </p>
 
@@ -1029,12 +1034,12 @@ function App() {
                           </span>
                         )}
                         {formatLoss(report['Estimated loss (USD)']) && (
-                          <span className="flex items-center gap-1 text-rose-600 font-medium">
+                          <span className="flex items-center gap-1 text-rose-400 font-medium">
                             <DollarSign className="w-3 h-3" />
                             {formatLoss(report['Estimated loss (USD)'])} lost
                           </span>
                         )}
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
                           {scamType.name}
                         </span>
                         <span className="flex items-center gap-1">
@@ -1050,8 +1055,8 @@ function App() {
           </div>
 
           {reports.length === 0 && (
-            <div className="text-center py-16 bg-white rounded-xl border border-slate-100">
-              <FileText className="w-12 h-12 text-slate-300 mx-auto mb-4" />
+            <div className="text-center py-16 card">
+              <FileText className="w-12 h-12 text-slate-600 mx-auto mb-4" />
               <p className="text-slate-500">No cases reported yet. Be the first to report!</p>
             </div>
           )}
@@ -1059,59 +1064,62 @@ function App() {
       </section>
 
       {/* Why SentryShield */}
-      <section id="about" className="py-16 lg:py-24 bg-white">
+      <section id="about" className="py-16 lg:py-24 bg-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-6">{t.whyUs}</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">{t.whyUs}</h2>
               <div className="space-y-6">
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
-                    <Shield className="w-5 h-5 text-blue-600" />
+                  <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                    <Shield className="w-5 h-5 text-blue-400" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-slate-900 mb-1">{t.trustedPlatform}</h3>
-                    <p className="text-slate-600">{t.trustedPlatformDesc}</p>
+                    <h3 className="font-semibold text-white mb-1">{t.trustedPlatform}</h3>
+                    <p className="text-slate-400">{t.trustedPlatformDesc}</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center">
-                    <CheckCircle className="w-5 h-5 text-emerald-600" />
+                  <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+                    <CheckCircle className="w-5 h-5 text-emerald-400" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-slate-900 mb-1">{t.realTimeTracking}</h3>
-                    <p className="text-slate-600">{t.realTimeTrackingDesc}</p>
+                    <h3 className="font-semibold text-white mb-1">{t.realTimeTracking}</h3>
+                    <p className="text-slate-400">{t.realTimeTrackingDesc}</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center">
-                    <Users className="w-5 h-5 text-amber-600" />
+                  <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center">
+                    <Users className="w-5 h-5 text-amber-400" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-slate-900 mb-1">{t.communityPowered}</h3>
-                    <p className="text-slate-600">{t.communityPoweredDesc}</p>
+                    <h3 className="font-semibold text-white mb-1">{t.communityPowered}</h3>
+                    <p className="text-slate-400">{t.communityPoweredDesc}</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+            <div className="relative rounded-2xl overflow-hidden border border-slate-800/50">
               <img src="https://images.pexels.com/photos/7319070/pexels-photo-7319070.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cybersecurity operations center" className="w-full h-auto" />
-              <div className="absolute inset-0 bg-gradient-to-tr from-blue-900/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-blue-950/50 to-transparent" />
             </div>
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 lg:py-24 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
+      <section className="py-16 lg:py-24 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-950 relative overflow-hidden">
+        {/* Animated grid background */}
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(59, 130, 246, 0.4) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
         </div>
+        {/* Glow effects */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-3xl" />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">{t.ctaTitle}</h2>
-          <p className="text-lg sm:text-xl text-slate-300 mb-8">{t.ctaDesc}</p>
-          <button onClick={() => setShowForm(true)} className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-lg bg-white text-blue-900 hover:bg-blue-50 transition-all duration-300 shadow-xl hover:-translate-y-1">
+          <p className="text-lg sm:text-xl text-slate-400 mb-8">{t.ctaDesc}</p>
+          <button onClick={() => setShowForm(true)} className="btn-primary text-lg px-8 py-4">
             {t.ctaBtn}
             <FileText className="w-5 h-5 ml-2" />
           </button>
@@ -1119,15 +1127,15 @@ function App() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-slate-900 text-slate-400 py-12">
+      <footer className="bg-slate-950 text-slate-500 py-12 border-t border-slate-800/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
               <div className="flex items-center gap-3 mb-4">
-                <Shield className="w-8 h-8 text-blue-500" />
-                <span className="text-lg font-bold text-white">Sentry<span className="text-blue-500">Shield</span></span>
+                <Shield className="w-8 h-8 text-blue-400" />
+                <span className="text-lg font-bold text-white">Sentry<span className="text-blue-400">Shield</span></span>
               </div>
-              <p className="text-sm text-slate-400">Fighting fraud together. A global platform for consumer protection.</p>
+              <p className="text-sm text-slate-500">Fighting fraud together. A global platform for consumer protection.</p>
             </div>
 
             <div>
@@ -1153,7 +1161,7 @@ function App() {
                   <button
                     key={lang}
                     onClick={() => setLanguage(lang)}
-                    className={`px-3 py-1 text-xs rounded-lg transition-colors ${language === lang ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'}`}
+                    className={`px-3 py-1 text-xs rounded-lg transition-colors ${language === lang ? 'bg-blue-500 text-white' : 'bg-slate-800 text-slate-500 hover:bg-slate-700'}`}
                   >
                     {lang.toUpperCase()}
                   </button>
@@ -1163,27 +1171,27 @@ function App() {
           </div>
 
           <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-sm">2025 SentryShield. {t.footerRights}</p>
+            <p className="text-sm text-slate-600">2025 SentryShield. {t.footerRights}</p>
           </div>
         </div>
       </footer>
 
       {/* Category Detail Modal */}
       {showCategory && selectedCategoryData && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="relative bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
-            <button onClick={() => setShowCategory(null)} className="absolute top-4 right-4 p-2 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div className="relative bg-slate-900 rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto animate-scale-in border border-slate-800">
+            <button onClick={() => setShowCategory(null)} className="absolute top-4 right-4 p-2 rounded-lg hover:bg-slate-800 text-slate-500 hover:text-slate-300">
               <X className="w-5 h-5" />
             </button>
 
-            <div className="p-6 border-b border-slate-100">
+            <div className="p-6 border-b border-slate-800">
               <div className="flex items-center gap-4">
-                <div className={`w-14 h-14 rounded-xl flex items-center justify-center bg-${selectedCategoryData.color}-100`}>
-                  <selectedCategoryData.icon className={`w-7 h-7 text-${selectedCategoryData.color}-600`} />
+                <div className={`w-14 h-14 rounded-xl flex items-center justify-center bg-${selectedCategoryData.color}-500/20`}>
+                  <selectedCategoryData.icon className={`w-7 h-7 text-${selectedCategoryData.color}-400`} />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-slate-900">{selectedCategoryData.name}</h2>
-                  <p className="text-slate-600">{selectedCategoryData.description}</p>
+                  <h2 className="text-2xl font-bold text-white">{selectedCategoryData.name}</h2>
+                  <p className="text-slate-400">{selectedCategoryData.description}</p>
                 </div>
               </div>
             </div>
@@ -1191,21 +1199,21 @@ function App() {
             <div className="p-6 space-y-6">
               <div>
                 <div className="flex items-center gap-2 mb-3">
-                  <Info className="w-5 h-5 text-blue-600" />
-                  <h3 className="font-semibold text-slate-900">Overview</h3>
+                  <Info className="w-5 h-5 text-blue-400" />
+                  <h3 className="font-semibold text-white">Overview</h3>
                 </div>
-                <p className="text-slate-600">{selectedCategoryData.details.overview}</p>
+                <p className="text-slate-400">{selectedCategoryData.details.overview}</p>
               </div>
 
               <div>
                 <div className="flex items-center gap-2 mb-3">
-                  <AlertTriangle className="w-5 h-5 text-amber-600" />
-                  <h3 className="font-semibold text-slate-900">{t.categoryDetail.warning}</h3>
+                  <AlertTriangle className="w-5 h-5 text-amber-400" />
+                  <h3 className="font-semibold text-white">{t.categoryDetail.warning}</h3>
                 </div>
                 <ul className="space-y-2">
                   {selectedCategoryData.details.warningSigns.map((sign, index) => (
-                    <li key={index} className="flex items-start gap-2 text-slate-600 text-sm">
-                      <div className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 flex-shrink-0" />
+                    <li key={index} className="flex items-start gap-2 text-slate-400 text-sm">
+                      <div className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2 flex-shrink-0" />
                       {sign}
                     </li>
                   ))}
@@ -1214,13 +1222,13 @@ function App() {
 
               <div>
                 <div className="flex items-center gap-2 mb-3">
-                  <Shield className="w-5 h-5 text-emerald-600" />
-                  <h3 className="font-semibold text-slate-900">{t.categoryDetail.protection}</h3>
+                  <Shield className="w-5 h-5 text-emerald-400" />
+                  <h3 className="font-semibold text-white">{t.categoryDetail.protection}</h3>
                 </div>
                 <ul className="space-y-2">
                   {selectedCategoryData.details.protection.map((item, index) => (
-                    <li key={index} className="flex items-start gap-2 text-slate-600 text-sm">
-                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 flex-shrink-0" />
+                    <li key={index} className="flex items-start gap-2 text-slate-400 text-sm">
+                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 flex-shrink-0" />
                       {item}
                     </li>
                   ))}
@@ -1229,13 +1237,13 @@ function App() {
 
               <div>
                 <div className="flex items-center gap-2 mb-3">
-                  <CheckCircle className="w-5 h-5 text-blue-600" />
-                  <h3 className="font-semibold text-slate-900">{t.categoryDetail.whatToDo}</h3>
+                  <CheckCircle className="w-5 h-5 text-blue-400" />
+                  <h3 className="font-semibold text-white">{t.categoryDetail.whatToDo}</h3>
                 </div>
                 <ul className="space-y-2">
                   {selectedCategoryData.details.whatToDo.map((item, index) => (
-                    <li key={index} className="flex items-start gap-2 text-slate-600 text-sm">
-                      <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2 flex-shrink-0" />
+                    <li key={index} className="flex items-start gap-2 text-slate-400 text-sm">
+                      <div className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2 flex-shrink-0" />
                       {item}
                     </li>
                   ))}
@@ -1258,41 +1266,41 @@ function App() {
 
       {/* Report Form Modal */}
       {showForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="relative bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
-            <button onClick={() => { setShowForm(false); setFormError(null); setSelectedScamType(''); }} className="absolute top-4 right-4 p-2 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div className="relative bg-slate-900 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-scale-in border border-slate-800">
+            <button onClick={() => { setShowForm(false); setFormError(null); setSelectedScamType(''); }} className="absolute top-4 right-4 p-2 rounded-lg hover:bg-slate-800 text-slate-500 hover:text-slate-300">
               <X className="w-5 h-5" />
             </button>
 
-            <div className="p-6 border-b border-slate-100">
-              <h2 className="text-2xl font-bold text-slate-900">{t.reportForm.title}</h2>
-              <p className="text-slate-600 mt-1">{t.reportForm.desc}</p>
+            <div className="p-6 border-b border-slate-800">
+              <h2 className="text-2xl font-bold text-white">{t.reportForm.title}</h2>
+              <p className="text-slate-400 mt-1">{t.reportForm.desc}</p>
             </div>
 
             {formSuccess ? (
               <div className="p-12 text-center">
-                <div className="w-20 h-20 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-6 animate-scale-in">
-                  <CheckCircle className="w-10 h-10 text-emerald-600" />
+                <div className="w-20 h-20 rounded-full bg-emerald-500/20 flex items-center justify-center mx-auto mb-6 animate-scale-in">
+                  <CheckCircle className="w-10 h-10 text-emerald-400" />
                 </div>
-                <h3 className="text-2xl font-bold text-slate-900 mb-2">{t.reportForm.success}</h3>
-                <p className="text-slate-600 mb-6">{t.reportForm.successDesc}</p>
-                <div className="inline-flex flex-col items-center gap-2 px-6 py-4 bg-gradient-to-br from-blue-50 to-slate-50 rounded-xl border border-blue-100 mb-4">
+                <h3 className="text-2xl font-bold text-white mb-2">{t.reportForm.success}</h3>
+                <p className="text-slate-400 mb-6">{t.reportForm.successDesc}</p>
+                <div className="inline-flex flex-col items-center gap-2 px-6 py-4 bg-blue-500/10 rounded-xl border border-blue-500/20 mb-4">
                   <span className="text-xs text-slate-500 uppercase tracking-wide">{t.reportForm.caseNumber}</span>
-                  <span className="font-mono text-2xl font-bold text-blue-600">{submittedCaseNumber}</span>
+                  <span className="font-mono text-2xl font-bold text-blue-400">{submittedCaseNumber}</span>
                 </div>
                 <p className="text-sm text-slate-500">{t.reportForm.saveNumber}</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="p-6 space-y-6">
                 {formError && (
-                  <div className="p-4 bg-red-50 border border-red-200 rounded-lg flex items-start gap-3">
-                    <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
-                    <p className="text-sm font-medium text-red-800">{formError}</p>
+                  <div className="p-4 bg-rose-500/10 border border-rose-500/20 rounded-lg flex items-start gap-3">
+                    <AlertCircle className="w-5 h-5 text-rose-400 flex-shrink-0 mt-0.5" />
+                    <p className="text-sm font-medium text-rose-300">{formError}</p>
                   </div>
                 )}
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">{t.reportForm.categoryRequired}</label>
+                  <label className="block text-sm font-medium text-slate-300 mb-2">{t.reportForm.categoryRequired}</label>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {scamTypes.map((type) => {
                       const IconComponent = type.icon;
@@ -1301,10 +1309,10 @@ function App() {
                           key={type.id}
                           type="button"
                           onClick={() => setSelectedScamType(type.id)}
-                          className={`p-3 rounded-lg border-2 text-left transition-all ${selectedScamType === type.id ? 'border-blue-500 bg-blue-50' : 'border-slate-200 hover:border-slate-300'}`}
+                          className={`p-3 rounded-lg border-2 text-left transition-all ${selectedScamType === type.id ? 'border-blue-500 bg-blue-500/10' : 'border-slate-700 hover:border-slate-600 bg-slate-800/50'}`}
                         >
-                          <IconComponent className={`w-5 h-5 mb-1 text-${type.color}-600`} />
-                          <div className="text-xs font-medium text-slate-700">{type.name}</div>
+                          <IconComponent className={`w-5 h-5 mb-1 text-${type.color}-400`} />
+                          <div className="text-xs font-medium text-slate-300">{type.name}</div>
                         </button>
                       );
                     })}
@@ -1312,9 +1320,9 @@ function App() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">{t.reportForm.fullNameRequired}</label>
+                  <label className="block text-sm font-medium text-slate-300 mb-2">{t.reportForm.fullNameRequired}</label>
                   <div className="relative">
-                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
                     <input
                       type="text"
                       required
@@ -1327,9 +1335,9 @@ function App() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">{t.reportForm.email}</label>
+                  <label className="block text-sm font-medium text-slate-300 mb-2">{t.reportForm.email}</label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
                     <input
                       type="text"
                       value={formData.email}
@@ -1341,7 +1349,7 @@ function App() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">{t.reportForm.telephone}</label>
+                  <label className="block text-sm font-medium text-slate-300 mb-2">{t.reportForm.telephone}</label>
                   <div className="relative">
                     <input
                       type="text"
@@ -1354,7 +1362,7 @@ function App() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">{t.reportForm.descriptionRequired}</label>
+                  <label className="block text-sm font-medium text-slate-300 mb-2">{t.reportForm.descriptionRequired}</label>
                   <textarea
                     required
                     rows={4}
@@ -1367,9 +1375,9 @@ function App() {
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">{t.reportForm.estimatedLoss}</label>
+                    <label className="block text-sm font-medium text-slate-300 mb-2">{t.reportForm.estimatedLoss}</label>
                     <div className="relative">
-                      <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                      <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
                       <input
                         type="text"
                         value={formData.estimatedLoss}
@@ -1380,9 +1388,9 @@ function App() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">{t.reportForm.location}</label>
+                    <label className="block text-sm font-medium text-slate-300 mb-2">{t.reportForm.location}</label>
                     <div className="relative">
-                      <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                      <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
                       <input
                         type="text"
                         value={formData.location}
@@ -1412,43 +1420,43 @@ function App() {
 
       {/* About Modal */}
       {showAbout && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="relative bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
-            <button onClick={() => setShowAbout(false)} className="absolute top-4 right-4 p-2 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div className="relative bg-slate-900 rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto animate-scale-in border border-slate-800">
+            <button onClick={() => setShowAbout(false)} className="absolute top-4 right-4 p-2 rounded-lg hover:bg-slate-800 text-slate-500 hover:text-slate-300">
               <X className="w-5 h-5" />
             </button>
 
-            <div className="p-6 border-b border-slate-100">
-              <h2 className="text-2xl font-bold text-slate-900">{t.about}</h2>
+            <div className="p-6 border-b border-slate-800">
+              <h2 className="text-2xl font-bold text-white">{t.about}</h2>
             </div>
 
             <div className="p-6 space-y-6">
               <div>
                 <div className="flex items-center gap-2 mb-3">
-                  <Shield className="w-5 h-5 text-blue-600" />
-                  <h3 className="font-semibold text-slate-900">Our Mission</h3>
+                  <Shield className="w-5 h-5 text-blue-400" />
+                  <h3 className="font-semibold text-white">Our Mission</h3>
                 </div>
-                <p className="text-slate-600">{aboutContent.mission}</p>
+                <p className="text-slate-400">{aboutContent.mission}</p>
               </div>
 
               <div>
                 <div className="flex items-center gap-2 mb-3">
-                  <Building className="w-5 h-5 text-emerald-600" />
-                  <h3 className="font-semibold text-slate-900">Our Story</h3>
+                  <Building className="w-5 h-5 text-emerald-400" />
+                  <h3 className="font-semibold text-white">Our Story</h3>
                 </div>
-                <p className="text-slate-600">{aboutContent.story}</p>
+                <p className="text-slate-400">{aboutContent.story}</p>
               </div>
 
               <div>
                 <div className="flex items-center gap-2 mb-4">
-                  <Award className="w-5 h-5 text-amber-600" />
-                  <h3 className="font-semibold text-slate-900">Our Values</h3>
+                  <Award className="w-5 h-5 text-amber-400" />
+                  <h3 className="font-semibold text-white">Our Values</h3>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
                   {aboutContent.values.map((value, index) => (
-                    <div key={index} className="bg-slate-50 rounded-lg p-4">
-                      <h4 className="font-semibold text-slate-900 mb-1">{value.title}</h4>
-                      <p className="text-sm text-slate-600">{value.desc}</p>
+                    <div key={index} className="bg-slate-800/50 rounded-lg p-4 border border-slate-700/50">
+                      <h4 className="font-semibold text-white mb-1">{value.title}</h4>
+                      <p className="text-sm text-slate-400">{value.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -1460,23 +1468,23 @@ function App() {
 
       {/* Resources Modal */}
       {showResources && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="relative bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
-            <button onClick={() => setShowResources(false)} className="absolute top-4 right-4 p-2 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div className="relative bg-slate-900 rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto animate-scale-in border border-slate-800">
+            <button onClick={() => setShowResources(false)} className="absolute top-4 right-4 p-2 rounded-lg hover:bg-slate-800 text-slate-500 hover:text-slate-300">
               <X className="w-5 h-5" />
             </button>
 
-            <div className="p-6 border-b border-slate-100">
-              <h2 className="text-2xl font-bold text-slate-900">{t.resources}</h2>
+            <div className="p-6 border-b border-slate-800">
+              <h2 className="text-2xl font-bold text-white">{t.resources}</h2>
             </div>
 
             <div className="p-6 space-y-4">
               {resourcesContent.map((resource, index) => (
-                <div key={index} className="flex items-start gap-4 p-4 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer">
-                  <BookOpen className="w-5 h-5 text-blue-600 mt-0.5" />
+                <div key={index} className="flex items-start gap-4 p-4 bg-slate-800/50 rounded-lg hover:bg-slate-800 transition-colors cursor-pointer border border-slate-700/50">
+                  <BookOpen className="w-5 h-5 text-blue-400 mt-0.5" />
                   <div>
-                    <h3 className="font-semibold text-slate-900">{resource.title}</h3>
-                    <p className="text-sm text-slate-600">{resource.desc}</p>
+                    <h3 className="font-semibold text-white">{resource.title}</h3>
+                    <p className="text-sm text-slate-400">{resource.desc}</p>
                   </div>
                 </div>
               ))}
@@ -1487,33 +1495,33 @@ function App() {
 
       {/* Privacy Modal */}
       {showPrivacy && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="relative bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
-            <button onClick={() => setShowPrivacy(false)} className="absolute top-4 right-4 p-2 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div className="relative bg-slate-900 rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto animate-scale-in border border-slate-800">
+            <button onClick={() => setShowPrivacy(false)} className="absolute top-4 right-4 p-2 rounded-lg hover:bg-slate-800 text-slate-500 hover:text-slate-300">
               <X className="w-5 h-5" />
             </button>
 
-            <div className="p-6 border-b border-slate-100">
-              <h2 className="text-2xl font-bold text-slate-900">{t.privacy} Policy</h2>
+            <div className="p-6 border-b border-slate-800">
+              <h2 className="text-2xl font-bold text-white">{t.privacy} Policy</h2>
             </div>
 
-            <div className="p-6 space-y-4 text-slate-600">
+            <div className="p-6 space-y-4 text-slate-400">
               <p>Last updated: January 2025</p>
               <p>SentryShield is committed to protecting your privacy. This policy outlines how we collect, use, and safeguard your information.</p>
 
-              <h3 className="font-semibold text-slate-900 pt-4">Information We Collect</h3>
+              <h3 className="font-semibold text-white pt-4">Information We Collect</h3>
               <p>We collect information you provide when submitting scam reports, including your name, contact information, and details of the incident. We may also collect usage data to improve our services.</p>
 
-              <h3 className="font-semibold text-slate-900 pt-4">How We Use Your Information</h3>
+              <h3 className="font-semibold text-white pt-4">How We Use Your Information</h3>
               <p>Your information is used to process scam reports, track case status, inform other users about threats, and improve our fraud prevention services. We never sell your personal data to third parties.</p>
 
-              <h3 className="font-semibold text-slate-900 pt-4">Data Security</h3>
+              <h3 className="font-semibold text-white pt-4">Data Security</h3>
               <p>We employ industry-standard encryption and security measures to protect your data. All reports are anonymized before being displayed publicly.</p>
 
-              <h3 className="font-semibold text-slate-900 pt-4">Your Rights</h3>
+              <h3 className="font-semibold text-white pt-4">Your Rights</h3>
               <p>You have the right to access, correct, or delete your personal information. Contact us at privacy@sentryshield.com to exercise these rights.</p>
 
-              <h3 className="font-semibold text-slate-900 pt-4">Contact</h3>
+              <h3 className="font-semibold text-white pt-4">Contact</h3>
               <p>For privacy-related inquiries, please contact our Data Protection Officer at dpo@sentryshield.com.</p>
             </div>
           </div>
@@ -1522,39 +1530,39 @@ function App() {
 
       {/* Terms Modal */}
       {showTerms && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="relative bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
-            <button onClick={() => setShowTerms(false)} className="absolute top-4 right-4 p-2 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div className="relative bg-slate-900 rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto animate-scale-in border border-slate-800">
+            <button onClick={() => setShowTerms(false)} className="absolute top-4 right-4 p-2 rounded-lg hover:bg-slate-800 text-slate-500 hover:text-slate-300">
               <X className="w-5 h-5" />
             </button>
 
-            <div className="p-6 border-b border-slate-100">
-              <h2 className="text-2xl font-bold text-slate-900">Terms of {t.terms}</h2>
+            <div className="p-6 border-b border-slate-800">
+              <h2 className="text-2xl font-bold text-white">Terms of {t.terms}</h2>
             </div>
 
-            <div className="p-6 space-y-4 text-slate-600">
+            <div className="p-6 space-y-4 text-slate-400">
               <p>Last updated: January 2025</p>
               <p>By using SentryShield, you agree to these terms of service.</p>
 
-              <h3 className="font-semibold text-slate-900 pt-4">Acceptance of Terms</h3>
+              <h3 className="font-semibold text-white pt-4">Acceptance of Terms</h3>
               <p>By accessing or using SentryShield, you agree to be bound by these Terms of Service and all applicable laws and regulations.</p>
 
-              <h3 className="font-semibold text-slate-900 pt-4">Use License</h3>
+              <h3 className="font-semibold text-white pt-4">Use License</h3>
               <p>Permission is granted to temporarily use SentryShield for personal, non-commercial purposes. This is the grant of a license, not a transfer of title.</p>
 
-              <h3 className="font-semibold text-slate-900 pt-4">User Responsibilities</h3>
+              <h3 className="font-semibold text-white pt-4">User Responsibilities</h3>
               <p>You agree to provide accurate information when submitting reports, not to submit false claims, and to use the platform responsibly. Abuse of the system may result in account termination.</p>
 
-              <h3 className="font-semibold text-slate-900 pt-4">Disclaimer</h3>
+              <h3 className="font-semibold text-white pt-4">Disclaimer</h3>
               <p>SentryShield provides scam reporting and educational resources but does not guarantee recovery of losses. We are not liable for any decisions made based on information provided on this platform.</p>
 
-              <h3 className="font-semibold text-slate-900 pt-4">Limitation of Liability</h3>
+              <h3 className="font-semibold text-white pt-4">Limitation of Liability</h3>
               <p>SentryShield shall not be liable for any indirect, incidental, special, consequential or punitive damages resulting from your use of the service.</p>
 
-              <h3 className="font-semibold text-slate-900 pt-4">Changes to Terms</h3>
+              <h3 className="font-semibold text-white pt-4">Changes to Terms</h3>
               <p>We reserve the right to modify these terms at any time. Continued use of SentryShield after changes constitutes acceptance of the new terms.</p>
 
-              <h3 className="font-semibold text-slate-900 pt-4">Contact</h3>
+              <h3 className="font-semibold text-white pt-4">Contact</h3>
               <p>For questions about these terms, please contact legal@sentryshield.com.</p>
             </div>
           </div>
