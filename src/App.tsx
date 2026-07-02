@@ -1096,7 +1096,7 @@ function App() {
             </div>
 
             <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-              <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Team working together" className="w-full h-auto" />
+              <img src="https://images.pexels.com/photos/7319070/pexels-photo-7319070.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cybersecurity operations center" className="w-full h-auto" />
               <div className="absolute inset-0 bg-gradient-to-tr from-blue-900/30 to-transparent" />
             </div>
           </div>
