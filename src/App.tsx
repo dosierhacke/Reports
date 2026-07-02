@@ -96,7 +96,8 @@ const translations: Record<string, Record<string, string>> = {
       categoryRequired: 'Scam Category *',
       fullName: 'Your Full Name',
       fullNameRequired: 'Your Full Name *',
-      emailTel: 'Email & Telephone',
+      email: 'Email',
+      telephone: 'Telephone',
       description: 'Describe What Happened',
       descriptionRequired: 'Describe What Happened *',
       estimatedLoss: 'Estimated Loss (USD)',
@@ -166,7 +167,8 @@ const translations: Record<string, Record<string, string>> = {
       categoryRequired: 'Categoría de Estafa *',
       fullName: 'Su Nombre Completo',
       fullNameRequired: 'Su Nombre Completo *',
-      emailTel: 'Correo y Teléfono',
+      email: 'Correo Electrónico',
+      telephone: 'Teléfono',
       description: 'Describa lo que Sucedio',
       descriptionRequired: 'Describa lo que Sucedió *',
       estimatedLoss: 'Pérdida Estimada (USD)',
@@ -236,7 +238,8 @@ const translations: Record<string, Record<string, string>> = {
       categoryRequired: 'Betrugskategorie *',
       fullName: 'Ihr Vollständiger Name',
       fullNameRequired: 'Ihr Vollständiger Name *',
-      emailTel: 'E-Mail & Telefon',
+      email: 'E-Mail',
+      telephone: 'Telefon',
       description: 'Beschreiben Sie was Passiert ist',
       descriptionRequired: 'Beschreiben Sie was Passiert ist *',
       estimatedLoss: 'Geschätzter Verlust (USD)',
@@ -306,7 +309,8 @@ const translations: Record<string, Record<string, string>> = {
       categoryRequired: 'Catégorie d\'Arnaque *',
       fullName: 'Votre Nom Complet',
       fullNameRequired: 'Votre Nom Complet *',
-      emailTel: 'Email & Téléphone',
+      email: 'Email',
+      telephone: 'Téléphone',
       description: 'Décrivez Ce Qui S\'est Passé',
       descriptionRequired: 'Décrivez Ce Qui S\'est Passé *',
       estimatedLoss: 'Perte Estimée (USD)',
@@ -335,7 +339,8 @@ const translations: Record<string, Record<string, string>> = {
 interface ScamReport {
   id: number;
   'Full Name': string;
-  'Email & Tel.': string;
+  'Email': string;
+  'Telephone': string;
   'Estimated loss (USD)': string;
   'Describe what happened': string;
   'Location': string;
@@ -556,7 +561,8 @@ function App() {
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const [formData, setFormData] = useState({
     fullName: '',
-    emailTel: '',
+    email: '',
+    telephone: '',
     estimatedLoss: '',
     description: '',
     location: '',
@@ -651,7 +657,8 @@ function App() {
         .from('reports')
         .insert({
           'Full Name': formData.fullName,
-          'Email & Tel.': formData.emailTel,
+          'Email': formData.email,
+          'Telephone': formData.telephone,
           'Estimated loss (USD)': formData.estimatedLoss,
           'Describe what happened': formData.description,
           'Location': formData.location,
@@ -680,7 +687,8 @@ function App() {
         setFormSuccess(true);
         setFormData({
           fullName: '',
-          emailTel: '',
+          email: '',
+          telephone: '',
           estimatedLoss: '',
           description: '',
           location: '',
@@ -1319,15 +1327,28 @@ function App() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">{t.reportForm.emailTel}</label>
+                  <label className="block text-sm font-medium text-slate-700 mb-2">{t.reportForm.email}</label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
                     <input
                       type="text"
-                      value={formData.emailTel}
-                      onChange={(e) => setFormData({ ...formData, emailTel: e.target.value })}
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="your@email.com"
                       className="input-field pl-10"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-2">{t.reportForm.telephone}</label>
+                  <div className="relative">
+                    <input
+                      type="text"
+                      value={formData.telephone}
+                      onChange={(e) => setFormData({ ...formData, telephone: e.target.value })}
+                      placeholder="+1 234 567 8900"
+                      className="input-field"
                     />
                   </div>
                 </div>
