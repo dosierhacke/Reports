@@ -559,6 +559,7 @@ function App() {
   const [currentHighlight, setCurrentHighlight] = useState<number | null>(null);
   const [selectedScamType, setSelectedScamType] = useState('');
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
+  const [tick, setTick] = useState(0);
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -576,7 +577,7 @@ function App() {
       .from('reports')
       .select('*')
       .order('id', { ascending: false })
-      .limit(20);
+      .limit(5);
     if (data) setReports(data as ScamReport[]);
   }, []);
 
@@ -593,7 +594,7 @@ function App() {
             const newReport = payload.new as ScamReport;
             setReports((prev) => {
               if (prev.some(r => r.id === newReport.id)) return prev;
-              return [newReport, ...prev].slice(0, 20);
+              return [newReport, ...prev].slice(0, 5);
             });
             setLiveIndicator(true);
             setTimeout(() => setLiveIndicator(false), 2000);
@@ -606,6 +607,14 @@ function App() {
       };
     }
   }, [fetchReports]);
+
+  // Real-time timestamp updates every 30 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTick((t) => t + 1);
+    }, 30000); // Update every 30 seconds
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     if (reports.length === 0) return;
@@ -662,6 +671,7 @@ function App() {
           'Estimated loss (USD)': formData.estimatedLoss,
           'Describe what happened': formData.description,
           'Location': formData.location,
+          'Created at': new Date().toISOString(),
           status: 'pending',
           case_number: newCaseNumber,
           scam_type: selectedScamType,
@@ -678,7 +688,7 @@ function App() {
       if (data) {
         setReports((prev) => {
           if (prev.some(r => r.id === data.id)) return prev;
-          return [data as ScamReport, ...prev].slice(0, 20);
+          return [data as ScamReport, ...prev].slice(0, 5);
         });
         setLiveIndicator(true);
         setTimeout(() => setLiveIndicator(false), 2000);
@@ -708,21 +718,47 @@ function App() {
     }
   };
 
-  const formatDate = (dateStr: string) => {
-    if (!dateStr) return 'Just now';
+  const formatDate = useCallback((dateStr: string) => {
+    // Force re-computation when tick changes
+    const _ = tick;
+    if (!dateStr) {
+      return language === 'de' ? 'Gerade eben' : language === 'fr' ? 'À l\'instant' : language === 'es' ? 'Recién' : 'Just now';
+    }
     const date = new Date(dateStr);
     const now = new Date();
     const diffMs = now.getTime() - date.getTime();
+    const diffSecs = Math.floor(diffMs / 1000);
     const diffMins = Math.floor(diffMs / 60000);
     const diffHours = Math.floor(diffMs / 3600000);
     const diffDays = Math.floor(diffMs / 86400000);
 
-    if (diffMins < 1) return language === 'de' ? 'Gerade eben' : language === 'fr' ? 'À l\'instant' : language === 'es' ? 'Recién' : 'Just now';
-    if (diffMins < 60) return `${diffMins}m ago`;
-    if (diffHours < 24) return `${diffHours}h ago`;
-    if (diffDays < 7) return `${diffDays}d ago`;
+    // Less than 1 minute
+    if (diffSecs < 60) {
+      return language === 'de' ? 'Gerade eben' : language === 'fr' ? 'À l\'instant' : language === 'es' ? 'Recién' : 'Just now';
+    }
+    // 1-59 minutes
+    if (diffMins < 60) {
+      if (language === 'de') return `vor ${diffMins} Min.`;
+      if (language === 'fr') return `il y a ${diffMins} min`;
+      if (language === 'es') return `hace ${diffMins} min`;
+      return `${diffMins}m ago`;
+    }
+    // 1-23 hours
+    if (diffHours < 24) {
+      if (language === 'de') return `vor ${diffHours} Std.`;
+      if (language === 'fr') return `il y a ${diffHours}h`;
+      if (language === 'es') return `hace ${diffHours}h`;
+      return `${diffHours}h ago`;
+    }
+    // 1-6 days
+    if (diffDays < 7) {
+      if (language === 'de') return `vor ${diffDays} Tag${diffDays > 1 ? 'en' : ''}`;
+      if (language === 'fr') return `il y a ${diffDays}j`;
+      if (language === 'es') return `hace ${diffDays}d`;
+      return `${diffDays}d ago`;
+    }
     return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-  };
+  }, [language, tick]);
 
   const formatLoss = (lossStr: string) => {
     if (!lossStr) return null;
