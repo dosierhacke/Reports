@@ -525,7 +525,7 @@ const statusConfig: Record<string, { label: string; color: string; icon: React.C
 // About page content
 const aboutContent = {
   mission: 'SentryShield is a global consumer protection platform dedicated to fighting fraud and helping victims of financial crimes. Our mission is to create a safer digital world by empowering consumers with the tools and resources they need to identify, report, and recover from scams.',
-  story: 'Founded in 2023, SentryShield was born from the personal experience of our founders who witnessed the devastating impact of online fraud. What started as a simple reporting tool has evolved into a comprehensive platform trusted by consumers worldwide.',
+  story: 'Founded in 2023, SentryShield was born from the personal experience of our founders who witnessed the devastating impact of online fraud. As a CISA cybersecurity intelligence initiative, what started as a simple reporting tool has evolved into a comprehensive platform trusted by consumers worldwide with an impressive success rate over the years.',
   values: [
     { title: 'Transparency', desc: 'We believe in open, honest communication with our users about how we handle their data and cases.' },
     { title: 'Security', desc: 'Your privacy and data security are our top priorities. We use industry-leading encryption and security practices.' },
