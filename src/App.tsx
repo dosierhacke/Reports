@@ -1590,7 +1590,7 @@ function App() {
               <p>You agree to provide accurate information when submitting reports, not to submit false claims, and to use the platform responsibly. Abuse of the system may result in account termination.</p>
 
               <h3 className="font-semibold text-white pt-4">Disclaimer</h3>
-              <p>SentryShield provides scam reporting and educational resources but does not guarantee recovery of losses. We are not liable for any decisions made based on information provided on this platform.</p>
+              <p>SentryShield provides scam reporting, investigation and recovery resources but does not guarantee recovery of losses. We are not liable for any decisions made based on information provided on this platform.</p>
 
               <h3 className="font-semibold text-white pt-4">Limitation of Liability</h3>
               <p>SentryShield shall not be liable for any indirect, incidental, special, consequential or punitive damages resulting from your use of the service.</p>
