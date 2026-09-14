@@ -1555,10 +1555,10 @@ function App() {
               <p>We employ industry-standard encryption and security measures to protect your data. All reports are anonymized before being displayed publicly.</p>
 
               <h3 className="font-semibold text-white pt-4">Your Rights</h3>
-              <p>You have the right to access, correct, or delete your personal information. Contact us at support@sentryshield.xyz to exercise these rights.</p>
+              <p>You have the right to access, correct, or delete your personal information. Contact us at support@sentryshield.online to exercise these rights.</p>
 
               <h3 className="font-semibold text-white pt-4">Contact</h3>
-              <p>For privacy-related inquiries, please contact us at support@sentryshield.xyz.</p>
+              <p>For privacy-related inquiries, please contact us at support@sentryshield.online.</p>
             </div>
           </div>
         </div>
@@ -1599,7 +1599,7 @@ function App() {
               <p>We reserve the right to modify these terms at any time. Continued use of SentryShield after changes constitutes acceptance of the new terms.</p>
 
               <h3 className="font-semibold text-white pt-4">Contact</h3>
-              <p>For questions about these terms, please contact support@sentryshield.xyz.</p>
+              <p>For questions about these terms, please contact support@sentryshield.online.</p>
             </div>
           </div>
         </div>
